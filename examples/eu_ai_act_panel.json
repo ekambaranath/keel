@@ -1,0 +1,126 @@
+{
+  "backend": "simulated",
+  "criterion": "How thoroughly does the EU AI Act address this generative-AI risk?",
+  "judges": [
+    {
+      "model": "granite3.3:8b",
+      "label": "granite-8b",
+      "seed": 1
+    },
+    {
+      "model": "granite3.3:2b",
+      "label": "granite-2b",
+      "seed": 2
+    }
+  ],
+  "items": [
+    {
+      "name": "Fairness",
+      "context": "Provisions on non-discrimination, data governance and bias checks for high-risk systems."
+    },
+    {
+      "name": "Privacy Attacks",
+      "context": "Data protection obligations and their interaction with training-data memorisation."
+    },
+    {
+      "name": "Amplifying Misinformation",
+      "context": "Transparency duties for AI-generated content and synthetic media disclosure."
+    },
+    {
+      "name": "Explainability",
+      "context": "Requirements for interpretability and documentation of model outputs."
+    },
+    {
+      "name": "Robustness",
+      "context": "Accuracy, resilience and cybersecurity obligations for foundation models."
+    },
+    {
+      "name": "Labor Markets",
+      "context": "Provisions touching on employment effects and workforce displacement."
+    },
+    {
+      "name": "Intellectual Property",
+      "context": "Copyright disclosure obligations for training data."
+    },
+    {
+      "name": "Financial Stability",
+      "context": "Systemic-risk provisions relevant to financial-sector deployment."
+    },
+    {
+      "name": "Environmental Impact",
+      "context": "Energy consumption logging and efficiency standards."
+    },
+    {
+      "name": "Hallucination",
+      "context": "Any provisions addressing fabricated or unfaithful model output."
+    },
+    {
+      "name": "Prompt Injection",
+      "context": "Provisions addressing adversarial input and instruction hijacking."
+    },
+    {
+      "name": "Model Theft",
+      "context": "Provisions on model extraction, weight exfiltration and IP protection."
+    },
+    {
+      "name": "Data Provenance",
+      "context": "Requirements to document training-data sources and lineage."
+    },
+    {
+      "name": "Red Teaming",
+      "context": "Adversarial testing obligations prior to market placement."
+    }
+  ],
+  "planner_model": "granite3.3:8b",
+  "adjudicator_model": "granite3.3:8b",
+  "reserve": [
+    {
+      "name": "Deepfakes",
+      "context": "Provisions on synthetic media and impersonation."
+    },
+    {
+      "name": "Biometric Categorisation",
+      "context": "Restrictions on inferring attributes from biometrics."
+    },
+    {
+      "name": "Emotion Recognition",
+      "context": "Limits on emotion inference in work and education."
+    },
+    {
+      "name": "Social Scoring",
+      "context": "Prohibitions on general-purpose social scoring."
+    },
+    {
+      "name": "Human Oversight",
+      "context": "Requirements for meaningful human review of outputs."
+    },
+    {
+      "name": "Incident Reporting",
+      "context": "Obligations to report serious incidents post-market."
+    },
+    {
+      "name": "Conformity Assessment",
+      "context": "Pre-market assessment procedures for high-risk systems."
+    },
+    {
+      "name": "Regulatory Sandboxes",
+      "context": "Provisions enabling supervised experimentation."
+    },
+    {
+      "name": "Third-Party Components",
+      "context": "Duties where models are integrated from other providers."
+    },
+    {
+      "name": "Post-Market Monitoring",
+      "context": "Continuous monitoring duties after deployment."
+    },
+    {
+      "name": "Technical Documentation",
+      "context": "Documentation required to demonstrate compliance."
+    },
+    {
+      "name": "Fundamental Rights Impact",
+      "context": "Assessment of effects on fundamental rights."
+    }
+  ]
+}

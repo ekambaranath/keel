@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=7.0
+krippendorff>=0.6
+pingouin>=0.5

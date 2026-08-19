@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "concord-eval"
+version = "0.1.0"
+description = "A reliability layer for LLM-as-judge evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["llm", "evaluation", "reliability", "inter-rater agreement", "llm-as-judge"]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "langgraph>=0.2", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "krippendorff>=0.6", "pingouin>=0.5"]
+
+[project.scripts]
+concord = "concord.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+concord = ["studies/data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

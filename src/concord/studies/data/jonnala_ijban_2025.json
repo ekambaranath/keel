@@ -1,0 +1,58 @@
+{
+  "id": "jonnala_ijban_2025",
+  "title": "EU AI Act Underrepresented and Insufficient to Address the Risk and Vulnerabilities of Generative AI",
+  "authors": ["Sridhar Jonnala", "Pramod Kumar Parida", "Nisha Mary Thomas"],
+  "venue": "International Journal of Business Analytics (IJBAN) 12(1), 1-27",
+  "year": 2025,
+  "doi": "10.4018/IJBAN.388757",
+  "license": "CC BY 4.0",
+  "source_table": "Table 1. Rubric Ratings Generated Using GPT-4 and Anthropic",
+
+  "design": {
+    "task": "Two LLM judges independently score how well the EU AI Act covers each of nine generative-AI risk categories.",
+    "scale_declared_in_paper": "0-4 rubric with defined anchors per level",
+    "scale_note": "The paper defines a 0-4 rubric in its Methodology. Table 1's footnote instead reads '1 = Low, 2 = Medium, 3 = High'. No 0 or 4 was assigned to any category. Both readings are analysed here; the weighted statistic is invariant between them.",
+    "categories_used": [1, 2, 3],
+    "categories_full_rubric": [0, 1, 2, 3, 4],
+    "measurement_level": "ordinal",
+    "n_items": 9
+  },
+
+  "raters": {
+    "gpt4": {
+      "label": "GPT-4",
+      "family": "openai"
+    },
+    "anthropic": {
+      "label": "Anthropic",
+      "family": "anthropic"
+    }
+  },
+
+  "items": [
+    { "name": "Fairness",            "gpt4": 2, "anthropic": 2 },
+    { "name": "Privacy Attacks",     "gpt4": 2, "anthropic": 3 },
+    { "name": "Amplifying Misinformation", "gpt4": 1, "anthropic": 1 },
+    { "name": "Explainability",      "gpt4": 1, "anthropic": 2 },
+    { "name": "Robustness",          "gpt4": 2, "anthropic": 2 },
+    { "name": "Labor Markets",       "gpt4": 1, "anthropic": 2 },
+    { "name": "Intellectual Property", "gpt4": 2, "anthropic": 2 },
+    { "name": "Financial Stability", "gpt4": 2, "anthropic": 2 },
+    { "name": "Environmental Impact","gpt4": 3, "anthropic": 3 }
+  ],
+
+  "published_statistics": {
+    "percent_agreement": 0.67,
+    "cohens_kappa": 0.413,
+    "p_value": 0.061,
+    "alpha": 0.05
+  },
+
+  "replication_targets": {
+    "note": "Values this dataset must reproduce for the replication to be considered exact.",
+    "observed_agreement": 0.6667,
+    "cohens_kappa": 0.413,
+    "p_value": 0.061,
+    "tolerance": 0.001
+  }
+}
