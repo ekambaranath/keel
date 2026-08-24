@@ -39,7 +39,7 @@ class DecompositionResult:
     """Disagreement split into a directional component and a noise component."""
 
     n_items: int
-    n_concordant: int
+    n_keelant: int
     n_discordant: int
     mean_difference: float
     sd_difference: float
@@ -82,7 +82,7 @@ class DecompositionResult:
 
     def summary(self) -> str:
         lines = [
-            f"Items: {self.n_items}  concordant: {self.n_concordant}  "
+            f"Items: {self.n_items}  keelant: {self.n_keelant}  "
             f"discordant: {self.n_discordant}",
             f"Mean difference ({self.label_b} - {self.label_a}): {self.mean_difference:+.4f}",
             f"SD of differences: {self.sd_difference:.4f}",
@@ -134,7 +134,7 @@ def decompose(
     differences = b - a
     n_items = int(a.size)
     n_discordant = int(np.count_nonzero(differences))
-    n_concordant = n_items - n_discordant
+    n_keelant = n_items - n_discordant
 
     mean_difference = float(differences.mean())
     # ddof=1 for a sample SD; undefined for a single item.
@@ -142,7 +142,7 @@ def decompose(
 
     result = DecompositionResult(
         n_items=n_items,
-        n_concordant=n_concordant,
+        n_keelant=n_keelant,
         n_discordant=n_discordant,
         mean_difference=mean_difference,
         sd_difference=sd_difference,

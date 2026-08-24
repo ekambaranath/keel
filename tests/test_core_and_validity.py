@@ -11,14 +11,14 @@ from __future__ import annotations
 
 import pytest
 
-from concord.agents.evidence_auditor import (
+from keel.agents.evidence_auditor import (
     AuditReport,
     EvidenceAuditor,
     EvidenceRuling,
     Sufficiency,
 )
-from concord.agents.rubric_critic import RubricCritic
-from concord.core.provenance import (
+from keel.agents.rubric_critic import RubricCritic
+from keel.core.provenance import (
     CircularityError,
     InstrumentMismatchError,
     Provenance,
@@ -27,10 +27,10 @@ from concord.core.provenance import (
     fingerprint_rubric,
     require_same_instrument,
 )
-from concord.judges.client import ModelResponse
-from concord.judges.panel import PanelItem
-from concord.judges.rubric import Rubric, RubricLevel, regulatory_coverage_rubric
-from concord.metrics.validity import (
+from keel.judges.client import ModelResponse
+from keel.judges.panel import PanelItem
+from keel.judges.rubric import Rubric, RubricLevel, regulatory_coverage_rubric
+from keel.metrics.validity import (
     analyze_discrimination,
     analyze_position_invariance,
 )

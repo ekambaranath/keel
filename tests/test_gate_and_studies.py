@@ -12,14 +12,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from concord import gate
-from concord.gate import Decision, GateThresholds, Severity
-from concord.metrics.agreement import AgreementResult, analyze_pair
-from concord.metrics.decomposition import decompose
-from concord.metrics.power import analyze_power
-from concord.metrics.selfpreference import probe_paired
-from concord.metrics.stability import analyze_stability
-from concord.studies.registry import (
+from keel import gate
+from keel.gate import Decision, GateThresholds, Severity
+from keel.metrics.agreement import AgreementResult, analyze_pair
+from keel.metrics.decomposition import decompose
+from keel.metrics.power import analyze_power
+from keel.metrics.selfpreference import probe_paired
+from keel.metrics.stability import analyze_stability
+from keel.studies.registry import (
     available_studies,
     load_study,
     verify_replication,
@@ -232,7 +232,7 @@ class TestStudyRegistry:
 
 class TestCommandLine:
     def test_replicate_command_succeeds(self, capsys):
-        from concord.cli import main
+        from keel.cli import main
 
         exit_code = main(
             ["replicate", "jonnala_ijban_2025", "--resamples", "300", "--simulations", "200"]
@@ -243,7 +243,7 @@ class TestCommandLine:
         assert "GATE DECISION" in captured
 
     def test_studies_command_succeeds(self, capsys):
-        from concord.cli import main
+        from keel.cli import main
 
         assert main(["studies"]) == 0
         assert "jonnala_ijban_2025" in capsys.readouterr().out
@@ -251,7 +251,7 @@ class TestCommandLine:
     def test_analyze_command_on_temp_file(self, tmp_path, capsys):
         import json
 
-        from concord.cli import main
+        from keel.cli import main
 
         path = tmp_path / "ratings.json"
         path.write_text(
@@ -270,13 +270,13 @@ class TestCommandLine:
         assert "GATE DECISION" in capsys.readouterr().out
 
     def test_analyze_missing_file_errors_cleanly(self, capsys):
-        from concord.cli import main
+        from keel.cli import main
 
         assert main(["analyze", "/nonexistent/path.json"]) == 1
         assert "no such file" in capsys.readouterr().err
 
     def test_analyze_malformed_json_errors_cleanly(self, tmp_path, capsys):
-        from concord.cli import main
+        from keel.cli import main
 
         path = tmp_path / "bad.json"
         path.write_text("{not json")
@@ -286,7 +286,7 @@ class TestCommandLine:
     def test_analyze_missing_key_errors_cleanly(self, tmp_path, capsys):
         import json
 
-        from concord.cli import main
+        from keel.cli import main
 
         path = tmp_path / "partial.json"
         path.write_text(json.dumps({"rater_a": [1, 2, 3]}))

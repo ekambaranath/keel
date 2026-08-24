@@ -1,4 +1,4 @@
-# Concord
+# Keel
 
 **Run a panel of LLM judges — then certify whether to trust them.**
 
@@ -6,15 +6,15 @@ Evaluation pipelines that use a language model as a judge report a headline
 number: an agreement coefficient, a rubric score, a pass rate. What they rarely
 report is whether the judge underneath that number can be trusted.
 
-Concord does both halves. It orchestrates a panel of judges over a scored
+Keel does both halves. It orchestrates a panel of judges over a scored
 rubric, then measures the reliability of what came back — and when the evidence
 is inadequate it **withholds the headline number** rather than letting an
 unreliable measurement pass downstream as a finding.
 
 ```bash
-concord auto my_panel.json           # agent loop: diagnose, plan, act, re-measure
-concord panel my_panel.json          # run judges once, then certify them
-concord replicate jonnala_ijban_2025 # reproduce a published study, then diagnose it
+keel auto my_panel.json           # agent loop: diagnose, plan, act, re-measure
+keel panel my_panel.json          # run judges once, then certify them
+keel replicate jonnala_ijban_2025 # reproduce a published study, then diagnose it
 ```
 
 ---
@@ -67,7 +67,7 @@ none of them:
    agreement statistic computed on the easy subset, with no trace of the
    exclusion.
 
-Concord answers all five, plus whether a judge systematically favours its own
+Keel answers all five, plus whether a judge systematically favours its own
 model family.
 
 ---
@@ -94,7 +94,7 @@ model family.
 ```bash
 ollama serve
 ollama pull granite3.3:8b
-concord panel my_panel.json --repeats 3
+keel panel my_panel.json --repeats 3
 ```
 
 `--backend simulated` runs the whole pipeline with no server at all, using a
@@ -134,7 +134,7 @@ on the loose fallbacks is visible rather than silently trusted.
 ## Reliability is not validity
 
 Judges can be perfectly consistent and still measure the wrong thing — two
-judges who both misread the same anchor agree completely. Concord checks two
+judges who both misread the same anchor agree completely. Keel checks two
 validity failures that no agreement statistic can see.
 
 **Anchor discrimination.** A rubric that never assigns its extreme levels and
@@ -310,7 +310,7 @@ not adjudicating.
 
 ## The gate
 
-The architectural commitment is that Concord can decline to answer.
+The architectural commitment is that Keel can decline to answer.
 
 | Decision | Meaning |
 |---|---|
@@ -345,7 +345,7 @@ reportable as a standalone finding).
 
 ## Replication first
 
-Concord ships with published studies as worked examples, and it **reproduces
+Keel ships with published studies as worked examples, and it **reproduces
 their reported statistics before saying anything else**. A tool that computes a
 different number from the paper it's analysing has no standing to comment on
 that paper's methodology.
@@ -393,7 +393,7 @@ points. That's a sample-size artefact, not evidence the judges disagree — and
 about 13 items would have reached 80% power.
 
 **What the tool refuses to claim.** All three disagreements favour one judge,
-which looks like a calibration offset. The sign test gives p = 0.25. Concord
+which looks like a calibration offset. The sign test gives p = 0.25. Keel
 reports this as an *observation, not a finding*, and a regression test asserts
 `is_offset_established is False`. Restraint is enforced in code, not just prose.
 
@@ -424,8 +424,8 @@ Everything runs without Ollama using `--backend simulated`.
 ### On a bundled study
 
 ```bash
-concord studies                      # list what's available
-concord replicate jonnala_ijban_2025 # replicate, then diagnose
+keel studies                      # list what's available
+keel replicate jonnala_ijban_2025 # replicate, then diagnose
 ```
 
 ### On your own ratings
@@ -442,7 +442,7 @@ concord replicate jonnala_ijban_2025 # replicate, then diagnose
 ```
 
 ```bash
-concord analyze ratings.json
+keel analyze ratings.json
 ```
 
 Exit code is `0` on PASS/WARN and `2` on BLOCK, so it drops into CI directly.
@@ -450,7 +450,7 @@ Exit code is `0` on PASS/WARN and `2` on BLOCK, so it drops into CI directly.
 ### As a library
 
 ```python
-from concord import analyze_pair, analyze_power, analyze_stability, evaluate
+from keel import analyze_pair, analyze_power, analyze_stability, evaluate
 
 agreement = analyze_pair(judge_a, judge_b, scale_type="ordinal")
 power = analyze_power(judge_a, judge_b)

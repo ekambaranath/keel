@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import pytest
 
-from concord.gate import Decision, Severity
-from concord.judges.client import ModelResponse, SimulatedClient, build_client
-from concord.judges.judge import Judge
-from concord.judges.panel import Panel, PanelItem
-from concord.judges.rubric import (
+from keel.gate import Decision, Severity
+from keel.judges.client import ModelResponse, SimulatedClient, build_client
+from keel.judges.judge import Judge
+from keel.judges.panel import Panel, PanelItem
+from keel.judges.rubric import (
     Rubric,
     RubricLevel,
     build_prompt,
@@ -23,7 +23,7 @@ from concord.judges.rubric import (
     parse_response,
     regulatory_coverage_rubric,
 )
-from concord.pipeline import run_pipeline
+from keel.pipeline import run_pipeline
 
 RUBRIC = regulatory_coverage_rubric("How well is this risk addressed?")
 
@@ -378,19 +378,19 @@ class TestPipeline:
 
 class TestFailureRateGate:
     def test_high_failure_rate_blocks(self):
-        from concord import gate
+        from keel import gate
 
         finding = gate._check_failure_rate(0.40, gate.GateThresholds())
         assert finding.severity is Severity.BLOCK
 
     def test_moderate_failure_rate_warns(self):
-        from concord import gate
+        from keel import gate
 
         finding = gate._check_failure_rate(0.15, gate.GateThresholds())
         assert finding.severity is Severity.WARN
 
     def test_low_failure_rate_passes(self):
-        from concord import gate
+        from keel import gate
 
         finding = gate._check_failure_rate(0.02, gate.GateThresholds())
         assert finding.severity is Severity.PASS

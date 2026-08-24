@@ -213,7 +213,7 @@ def evaluate(
                 severity=Severity.WARN,
                 message="No power analysis supplied, so it is unknown whether this "
                 "design could detect the agreement it is claiming.",
-                remedy="Run concord.metrics.power.analyze_power() on the same ratings.",
+                remedy="Run keel.metrics.power.analyze_power() on the same ratings.",
             )
         )
 
@@ -226,7 +226,7 @@ def evaluate(
                 severity=Severity.WARN,
                 message="No test-retest data supplied; judge self-consistency is unmeasured.",
                 remedy="Re-run the judge over the same items and pass the result to "
-                "concord.metrics.stability.analyze_stability().",
+                "keel.metrics.stability.analyze_stability().",
             )
         )
 

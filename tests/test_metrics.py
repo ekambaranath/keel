@@ -14,15 +14,15 @@ import math
 import numpy as np
 import pytest
 
-from concord.metrics.decomposition import decompose
-from concord.metrics.power import (
+from keel.metrics.decomposition import decompose
+from keel.metrics.power import (
     analyze_power,
     minimum_detectable_kappa,
     power_curve,
     required_sample_size,
 )
-from concord.metrics.selfpreference import probe_paired, probe_unpaired
-from concord.metrics.stability import intraclass_correlation
+from keel.metrics.selfpreference import probe_paired, probe_unpaired
+from keel.metrics.stability import intraclass_correlation
 
 GPT4_RATINGS = [2, 2, 1, 1, 2, 1, 2, 2, 3]
 ANTHROPIC_RATINGS = [2, 3, 1, 2, 2, 2, 2, 2, 3]

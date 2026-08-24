@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import pytest
 
-from concord.agents.adjudicator import Adjudication, Adjudicator
-from concord.agents.controller import (
+from keel.agents.adjudicator import Adjudication, Adjudicator
+from keel.agents.controller import (
     ADD_ITEMS,
     ADD_REPEATS,
     AUDIT_EVIDENCE,
@@ -22,11 +22,11 @@ from concord.agents.controller import (
     STOP,
     AdaptiveController,
 )
-from concord.gate import Decision
-from concord.judges.client import ModelResponse, SimulatedClient
-from concord.judges.judge import Judge, JudgeVerdict
-from concord.judges.panel import PanelItem
-from concord.judges.rubric import regulatory_coverage_rubric
+from keel.gate import Decision
+from keel.judges.client import ModelResponse, SimulatedClient
+from keel.judges.judge import Judge, JudgeVerdict
+from keel.judges.panel import PanelItem
+from keel.judges.rubric import regulatory_coverage_rubric
 
 RUBRIC = regulatory_coverage_rubric("How well is this risk addressed?")
 
@@ -327,7 +327,7 @@ class TestFinalizeInLoop:
         The deliverable must be tagged ADJUDICATED so it can never be fed back
         into an agreement statistic.
         """
-        from concord.core.provenance import Provenance
+        from keel.core.provenance import Provenance
 
         controller = AdaptiveController(
             _judges(noise=0.10), RUBRIC,
@@ -372,7 +372,7 @@ class TestFinalizeInLoop:
 
 class TestSimulatedPlannerShapes:
     def test_planner_picks_from_applicable_actions(self):
-        from concord.agents.controller import PLANNER_SYSTEM_PROMPT
+        from keel.agents.controller import PLANNER_SYSTEM_PROMPT
 
         client = SimulatedClient(model="p", seed=1, malformed_rate=0.0)
         reply = client.generate(

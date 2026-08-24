@@ -3,10 +3,10 @@ Command-line interface.
 
 Three commands:
 
-    concord studies              list the bundled studies
-    concord replicate <study>    reproduce a study's published statistics,
+    keel studies              list the bundled studies
+    keel replicate <study>    reproduce a study's published statistics,
                                  then run the full reliability diagnostic
-    concord analyze <file.json>  run the diagnostic on your own ratings
+    keel analyze <file.json>  run the diagnostic on your own ratings
 
 `replicate` always reproduces the published numbers before it says anything
 else. If that step fails, it stops -- a tool that computes a different value
@@ -454,7 +454,7 @@ def command_auto(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="concord",
+        prog="keel",
         description="Reliability diagnostics for LLM-as-judge evaluation.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -465,7 +465,7 @@ def build_parser() -> argparse.ArgumentParser:
     replicate = subparsers.add_parser(
         "replicate", help="reproduce a published study, then diagnose it"
     )
-    replicate.add_argument("study", help="study identifier (see: concord studies)")
+    replicate.add_argument("study", help="study identifier (see: keel studies)")
     replicate.add_argument("--resamples", type=int, default=10_000,
                             help="bootstrap resamples (default: 10000)")
     replicate.add_argument("--simulations", type=int, default=2_000,
