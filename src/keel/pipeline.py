@@ -9,7 +9,7 @@ to "here is a score you may or may not report, and why".
 The ordering is the point. Scores come out first, then the evidence about
 whether those scores mean anything, then a decision. A pipeline that
 reported the score without the second and third steps would be the exact
-thing Concord exists to argue against.
+thing Keel exists to argue against.
 """
 
 from __future__ import annotations
@@ -131,7 +131,7 @@ def run_pipeline(
         notes.append(
             f"Panel has {len(panel_result.judge_labels)} judges; pairwise analysis "
             f"here covers {judge_a} and {judge_b}. Krippendorff's alpha over all "
-            "judges is available via concord.krippendorff_alpha()."
+            "judges is available via keel.krippendorff_alpha()."
         )
 
     if len(kept) < 2:

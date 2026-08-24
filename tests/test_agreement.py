@@ -13,7 +13,7 @@ import math
 import numpy as np
 import pytest
 
-from concord.metrics.agreement import (
+from keel.metrics.agreement import (
     analyze_pair,
     bootstrap_ci,
     cohen_kappa,

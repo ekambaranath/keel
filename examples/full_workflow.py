@@ -3,7 +3,7 @@ A complete reliability workflow on synthetic data.
 
 Run with:  PYTHONPATH=src python3 examples/full_workflow.py
 
-This walks through the four kinds of evidence Concord can use, then shows
+This walks through the four kinds of evidence Keel can use, then shows
 the gate's verdict for two contrasting scenarios: an underpowered study
 with an unstable judge, and a well-designed one. The point of showing both
 is that a gate which only ever blocks would be useless -- it has to be able
@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from concord import (
+from keel import (
     analyze_pair,
     analyze_power,
     analyze_stability,

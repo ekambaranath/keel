@@ -1,5 +1,5 @@
 """
-Concord -- a reliability layer for LLM-as-judge evaluation.
+Keel -- a reliability layer for LLM-as-judge evaluation.
 
 Evaluation pipelines that use a language model as a judge report a headline
 number: an agreement coefficient, a pass rate, a rubric score. What they
@@ -8,13 +8,13 @@ whether it agrees with itself across runs, whether the sample was large
 enough to distinguish the result from chance, whether the statistic even
 matches the scale it was applied to.
 
-Concord measures those things and, when they fall short, withholds the
+Keel measures those things and, when they fall short, withholds the
 headline number rather than laundering an unreliable measurement into an
 apparently solid finding.
 
 Typical use:
 
-    from concord import analyze_pair, analyze_power, evaluate
+    from keel import analyze_pair, analyze_power, evaluate
 
     agreement = analyze_pair(judge_a, judge_b, scale_type="ordinal")
     power = analyze_power(judge_a, judge_b)

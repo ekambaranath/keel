@@ -1,7 +1,7 @@
 """
 The adaptive controller: an agent that pursues a reportable metric.
 
-Everything else in Concord is diagnostic -- it tells you the panel is
+Everything else in Keel is diagnostic -- it tells you the panel is
 underpowered, or the judges disagree, or one judge is unstable. This module
 acts on that. It is a goal-directed loop:
 

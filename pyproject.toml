@@ -3,7 +3,7 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "concord-eval"
+name = "keel-eval"
 version = "0.1.0"
 description = "A reliability layer for LLM-as-judge evaluation."
 readme = "README.md"
@@ -16,13 +16,13 @@ dependencies = ["numpy>=1.24", "scipy>=1.10", "langgraph>=0.2", "requests>=2.31"
 dev = ["pytest>=7.0", "krippendorff>=0.6", "pingouin>=0.5"]
 
 [project.scripts]
-concord = "concord.cli:main"
+keel = "keel.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-concord = ["studies/data/*.json"]
+keel = ["studies/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
